@@ -72,7 +72,7 @@
     .hero p.subhead {
       font-size: 19px;
       color: var(--cream-mid);
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 36px;
       font-weight: 300;
     }
@@ -150,7 +150,7 @@
       color: var(--cream);
     }
 
-    /* STAGE & MAP CARDS */
+    /* CARDS */
     .week-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -173,6 +173,14 @@
     }
     .week-card h3 { font-size: 24px; margin-bottom: 8px; }
     .week-card p { font-size: 16px; color: var(--text); margin: 0; }
+
+    /* 2-COLUMN GRIDS */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
 
     /* 3-COLUMN GRIDS */
     .rhythm-grid {
@@ -202,6 +210,16 @@
       color: var(--forest);
       margin-top: 14px;
       letter-spacing: 0.02em;
+    }
+
+    /* PROOF BOX */
+    .proof-box {
+      background: #FFFFFF;
+      border: 1px solid var(--stone);
+      border-left: 4px solid var(--sage);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 24px;
     }
 
     /* PRICING / GUARANTEE */
@@ -261,40 +279,49 @@
 </head>
 <body>
 
-  <!-- HERO -->
+  <!-- HERO (THE PITCH HOOK + WHY) -->
   <header class="hero">
     <div class="container">
       <p class="eyebrow">5 Seats Only &nbsp;|&nbsp; Kickoff: Jan 18 &nbsp;|&nbsp; Full Sprint: Feb 8</p>
-      <h1>You want to build a business but afraid to share your face and voice? </h1>
+      <h1>You want to build a business but afraid to share your face and voice?</h1>
       <p class="subhead">
-        <strong>Freedom from Day One is a 30-day sprint for everyday people who have knowledge that could help others but are terrified of showing their face. </strong><br />
-        We build your confidence, clarity, and content so you can be seen, be heard, and be known without guesswork or wasted time.  
-    </p>
+        <strong>Freedom from Day One is a 30-day, 5-seat sprint</strong> for everyday people who are scared of being seen—and busy parents ready to build a personal brand business around what they already know, without sacrificing their health or presence at home.
+      </p>
       <a class="btn" href="#stages">Check if we’re the right fit →</a>
       <p class="hero-meta">$97 Founding Rate &nbsp;&middot;&nbsp; 100% Action-Taker Guarantee</p>
     </div>
   </header>
 
-  <!-- WHO THIS IS FOR -->
+  <!-- WHO THIS IS FOR (TWO DISTINCT AUDIENCES) -->
   <section id="who">
     <div class="container">
       <p class="eyebrow">Who This Is For</p>
-      <h2>You already have the depth. Now it's time to turn what you know into a business people can find.</h2>
-      <ul class="check-list">
-        <li>You have real skills, lived experience, or certifications—yet you are still thinking it is not enough.</li>
-        <li>You're building your business alone with zero honest feedback on what to build next.</li>
-        <li>You keep preparing, tweaking, or collecting "one more tool" instead of being seen.</li>
-        <li>You want to be known and trusted in your industry so the right people come to you naturally.</li>
-        <li>You don't want to wait until you "make it" to live and create a life of freedom.</li>
-      </ul>
+      <h2>You are the niche. You are the face of the brand.</h2>
+      <p style="margin-bottom: 20px;">
+        Most business builders only care about numbers and metrics. When you grind and build in stress, you lose clarity and energy—and collapse before the money ever arrives. We put your <strong>health and presence before any number</strong>, so your children can model freedom instead of stress.
+      </p>
+
+      <div class="two-col-grid">
+        <div class="week-card" style="border-left: 4px solid var(--terra);">
+          <p class="week-label">Group 1 &middot; Hidden Everyday People</p>
+          <h3>“I’m not qualified or ready enough.”</h3>
+          <p>You believe you aren’t qualified enough—or beautiful enough—to show up in public. You keep hiding behind the scenes, thinking you need another degree or more time before you can build from your story, experience, and real skills.</p>
+        </div>
+        <div class="week-card" style="border-left: 4px solid var(--forest);">
+          <p class="week-label">Group 2 &middot; Quiet Experts</p>
+          <h3>“I have the depth, but nobody sees me.”</h3>
+          <p>You already have real expertise and know the problem you want to solve—and you want to be known and become an authority in your industry without burning out or disappearing from your family.</p>
+        </div>
+      </div>
+
       <div class="not-for">
         <strong>Who this is not for:</strong>
         <ul style="margin: 10px 0 0; padding-left: 20px; list-style: disc;">
           <li style="margin-bottom: 6px;">People looking for passive videos to watch alone, polite cheerleading, or a get-rich-quick template.</li>
           <li style="margin-bottom: 6px;">Anyone who refuses to show their face and voice.</li>
-          <li style="margin-bottom: 6px;">Anyone who wants to spend the next year building a bit of everything instead of committing to test one lane at a time.</li>
+          <li style="margin-bottom: 6px;">Anyone who wants to build a bit of everything instead of committing to test one lane at a time.</li>
           <li style="margin-bottom: 6px;"><strong>Anyone who already has their own rewiring method and execution plan and isn't willing to follow this table's structure.</strong></li>
-          <li style="margin-bottom: 0;"><strong>Anyone who isn't ready to feel uncomfortable receiving honest feedback.</strong></li>
+          <li style="margin-bottom: 0;"><strong>Anyone who isn't ready to feel uncomfortable receiving brutally honest feedback.</strong></li>
         </ul>
       </div>
     </div>
@@ -306,10 +333,7 @@
       <p class="eyebrow">Where Are You Right Now?</p>
       <h2>Are You Ready to Be Heard, Be Seen, and Be Known?</h2>
       <p style="margin-bottom: 24px;">
-        Stop waiting for another degree or permission slip. Check your stage below to see if you're ready for one of the 5 seats at the table.
-      </p>
-      <p style="margin-bottom: 24px;">
-        This 30-day table is the <strong>first step of a 1-year commitment</strong>. To keep these 5 seats sharp and focused, we only open the table to builders ready to lock in one clear lane.
+        Stop waiting for another degree or permission slip. This 30-day sprint is the <strong>first step of a 1-year commitment</strong>. To keep these 5 seats sharp and focused, we only open the table to builders ready to lock in one clear problem.
       </p>
 
       <div class="week-grid">
@@ -341,13 +365,13 @@
     </div>
   </section>
 
-  <!-- RULE UP FRONT -->
+  <!-- RULE UP FRONT (DIFFERENTIATOR) -->
   <section style="padding-bottom: 0;">
     <div class="container">
       <div class="rule-box">
-        <p class="eyebrow">The Rule Up Front</p>
+        <p class="eyebrow">Why This Room Is Different</p>
         <p>
-          We do not build a product or offer first. You share your knowledge and method openly, watch what people actually respond to, and let your audience tell you what they want to buy next. Zero guesswork.
+          Most programs start with storytelling templates, hooks, and metrics, then leave you to figure it out alone. Here, we start with <strong>your nervous system and your life</strong>. We care about you as a whole person—your voice, values, mission, health, family, and business—built from the inside out.
         </p>
       </div>
     </div>
@@ -368,7 +392,7 @@
           <p>Decide upfront what you will and will <em>not</em> tolerate to build and live. Example: <em>"I will not hustle or sacrifice presence with my family to get there. I show up when and how I want—external pressure and other people's rules don't run my decisions."</em></p>
         </div>
         <div class="rhythm-card">
-          <h3>3. Know Where You Are & Where You Want to Go</h3>
+          <h3>3. Know Where You Are &amp; Where You Want to Go</h3>
           <p>Find the gap between where you are and where you want to be, then create a clear plan to bridge that gap.</p>
         </div>
       </div>
@@ -378,21 +402,20 @@
   <!-- THE MAP + SELF-PACED EXECUTION -->
   <section id="curriculum" class="alt-bg">
     <div class="container">
-      <p class="eyebrow">How the 30 Days Actually Work</p>
-      <h2>One Clear Map. Your Own Rhythm. Zero Overwhelm.</h2>
+      <p class="eyebrow">What We Build Together</p>
+      <h2>One Clear Map. Your Own Rhythm. Never Alone.</h2>
       <p style="margin-bottom: 24px;">
-        Not everyone at the table is at the same stage—so we don't force everyone onto a rushed weekly treadmill. You get the full 4-step map up front, then move at your own pace with one concrete execution step every day.
+        You don’t get a bloated library of videos to watch alone. Inside this 5-seat sprint, we build your brand from the ground up with real accountability and brutally honest feedback.
       </p>
       <div class="week-grid">
         <div class="week-card">
-          <p class="week-label">The Highlighted Map &middot; Self-Paced</p>
+          <p class="week-label">The Inside-Out Blueprint &middot; Self-Paced</p>
           <h3>Move Through Only What You Need Right Now</h3>
           <p>
-            <strong>1. Identity &amp; Focus</strong> (what you want to be known for) &rarr;
-            <strong>2. Audience &amp; Pain Points</strong> (their exact words &amp; hangouts) &rarr;
-            <strong>3. Message &amp; Public Profile</strong> (one-line pitch &amp; clean bios) &rarr;
-            <strong>4. Content Assets</strong> (repeatable stories &amp; posts).
-            If one step takes you two or three weeks, you take it.
+            <strong>1. Next-Year Identity &amp; Origin Story</strong> (aligning your mission and voice) &rarr;
+            <strong>2. Audience Psychology &amp; Pain Points</strong> (their exact words &amp; where they hang out) &rarr;
+            <strong>3. Public Profile &amp; Pitch</strong> (clear positioning people instantly get) &rarr;
+            <strong>4. Storytelling Content &amp; Collaborations</strong> (repeatable stories &amp; aligned connections).
           </p>
         </div>
         <div class="week-card">
@@ -414,11 +437,11 @@
       <div class="rhythm-grid">
         <div class="rhythm-card">
           <h3>Weekly Momentum Async</h3>
-          <p>1-minute update on your progress and next steps (with ready to use prompts)</p>
+          <p>1-minute update on your progress and next steps (with ready-to-use prompts).</p>
         </div>
         <div class="rhythm-card">
-          <h3>Bi-Weekly Live Call</h3>
-          <p>45–60 min pure hot-seat and blind-spot feedback on what's in the way and how to overcome it (2 live calls across the 30 days). Zero slides or lectures.</p>
+          <h3>Weekly Live Call</h3>
+          <p>45–60 min pure hot-seat and blind-spot feedback on what's in the way and how to overcome it (4 live calls across the 30 days to create real progress fast). Zero slides or lectures.</p>
         </div>
         <div class="rhythm-card">
           <h3>Daily Check-In</h3>
@@ -428,24 +451,29 @@
     </div>
   </section>
 
-  <!-- BIO -->
+  <!-- BIO + PROOF -->
   <section id="host" style="padding-top: 0;">
     <div class="container">
       <div class="bio-box">
         <p class="eyebrow">Who's at the Head of the Table</p>
         <h3>Vannara Loch — Generational Pattern Breaker &amp; Licensed Neuroencoding Specialist</h3>
         <p style="margin-bottom: 16px;">
-          In December 2025, I was too insecure to show my face and build my business in public. In January 2027, I am stepping on stage to speak. I didn't wait to feel "ready"—I built <strong>REWIRED</strong> to rewire my own nervous system, locked in a structured daily accountability rhythm that removes guesswork, and used it to cross the gap in 12 months.
+          I used to believe I was shy and introverted. I spent over 15 years building behind a screen as a software engineer, believing I needed another degree to change careers—or that I just had to work harder to make money. By December 2025, I was working 10+ hours a day and making <strong>$0 online</strong>.
         </p>
         <p style="margin-bottom: 16px;">
-          As an ex-software engineer (15+ years) and founder of <strong>School of Dreamers</strong>, I now empower everyday parents and builders to step out of employee mode and build a personal brand business in freedom mode from day one.
+          Then I rewired my nervous system to show up boldly in public, stepped into stage training in less than a year, and made my first <strong>$250 in 2026</strong> working in pockets of time—using only my lived experience. I created the <strong>Freedom from Day One 30-Day Sprint</strong> to show everyday parents they can do the same.
         </p>
         <ul class="check-list" style="margin: 20px 0 16px;">
-          <li><strong>Pitch &amp; Stage Certified:</strong> Trained directly with the "Queen of Pitch," <strong>Dr. Forbes Riley</strong>, for 6+ months—earning both my <strong>Pitch Mastery</strong> and <strong>Next Level Speaker</strong> (Speak &amp; Sell from Stage) certifications, plus the <strong>Adversity to Victory Award</strong>.</li>
-          <li><strong>Proven Storytelling &amp; Rhythm:</strong> Completed the <strong>21-Day Storytelling Challenge</strong> to turn everyday experiences into meaningful content that connects—backed by the exact daily accountability structure I built to grow without guesswork.</li>
-          <li><strong>Brain Science + Energy + Systems:</strong> Licensed Neuroencoding Specialist trained by <strong>Joseph McClendon III</strong>, combined with self-directed mastery of <strong>Dr. Joe Dispenza's</strong> spirituality and transformation work—grounded in 15+ years of engineering logic.</li>
+          <li><strong>Licensed Neuroencoding Specialist:</strong> Trained to help people break the survival patterns and limiting beliefs keeping them stuck from getting what they want.</li>
+          <li><strong>Pitch &amp; Stage Certified:</strong> Trained directly with <strong>Dr. Forbes Riley</strong>, earning <strong>Pitch Mastery</strong>, <strong>Next Level Speaker</strong>, and the <strong>Adversity to Victory Award</strong>.</li>
+          <li><strong>Lived Storytelling Rhythm:</strong> Built the exact daily accountability rhythm I use to stay visible around homeschooling my daughter—without guesswork or burnout.</li>
         </ul>
-        <p class="bio-tagline">No guru pedestal. No fluff. Just sharp feedback, proven pitching reps, and a room that makes you move.</p>
+        <div class="proof-box">
+          <p class="week-label" style="color: var(--sage); margin-bottom: 6px;">Real Proof from Real Life</p>
+          <p style="margin-bottom: 8px;"><strong>My own proof:</strong> Building in pockets of time in Freedom Mode from day one—going from $0 working 10+ hours/day to making <strong>$250 in my first year</strong> while completely reinventing my life.</p>
+          <p style="margin: 0;"><strong>Founding member Shirin:</strong> While carrying heavy caregiving responsibilities, Shirin went from being <strong>stuck for 5 months</strong> to gaining complete <strong>brand clarity within weeks</strong> of joining.</p>
+        </div>
+        <p class="bio-tagline">No guru pedestal. No fluff. Just sharp feedback, rewiring reps, and a room that makes you move.</p>
       </div>
     </div>
   </section>
@@ -460,7 +488,7 @@
         Questions You’re Probably Asking Yourself Right Now
       </h2>
       <p style="font-size: 17px; line-height: 1.65; color: #2C3830; margin: 0 0 40px;">
-        No guru scripts, no inflated 30-day income promises, and no dancing around the real doubts every builder  has before joining a room.
+        No guru scripts, no inflated 30-day income promises, and no dancing around the real doubts every builder has before joining a room.
       </p>
 
       <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -488,7 +516,7 @@
             3. You’re building beside us—why invest in a peer host instead of a guru on a pedestal?
           </h3>
           <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0;">
-            I don’t sit above this table pretending to have every answer—I build right beside you as the <strong>room architect and host</strong>. You are investing in someone who curates 5 serious founders, holds the 30-day structure, leads the daily rhythm, and brings a trained <strong>REWIRED</strong> lens to spot the internal habits and blind spots smart builders miss when working alone.
+            I don’t sit above this table pretending to have every answer—I build right beside you as the <strong>room architect and host</strong>. You are investing in someone who curates 5 serious founders, holds the 30-day structure, leads the daily rhythm, and brings a trained <strong>REWIRED</strong> lens to spot the internal habits and blind spots builders miss when working alone.
           </p>
         </div>
 
@@ -503,38 +531,10 @@
 
         <div style="background: #FFFFFF; border: 1px solid #C9B99A; border-radius: 12px; padding: 26px 28px;">
           <h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.25; color: #1C2520; margin: 0 0 10px;">
-            5. I already have a website, lead magnet, or webinar—is this only for complete beginners?
+            5. What if I already know what to do, yet I freeze, overthink, or burn out when it’s time to show up?
           </h3>
           <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0;">
-            If you already built assets in isolation yet people still scroll past or stall before working with you, <strong>this table is built for you</strong>. We strip away busywork, sharpen what you say and sell with honest peer feedback, and replace dead-end funnels with a clear, call-free front door. <em>(Note: This is not a beginner “copy someone else’s affiliate script” course—it is for founders building something original of their own.)</em>
-          </p>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1px solid #C9B99A; border-radius: 12px; padding: 26px 28px;">
-          <h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.25; color: #1C2520; margin: 0 0 10px;">
-            6. I want to show up and post consistently, yet I keep stalling—will this table actually help me build consistency?
-          </h3>
-          <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0 0 12px;">
-            <strong>Yes.</strong> As a solo parent and solo founder, I showed up and posted consistently for three straight weeks—not because I have extra hours, but because I follow a clear framework that turns small everyday moments into meaningful stories that show your values, beliefs, and method without spending hours editing.
-          </p>
-          <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0 0 10px;">
-            Inside the table, we remove the friction that makes you quit:
-          </p>
-          <ul style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0; padding-left: 20px;">
-            <li style="margin-bottom: 6px;"><strong>Pick the simplest format that fits you:</strong> Choose low-friction formats you can actually stick with instead of exhausting editing workflows.</li>
-            <li style="margin-bottom: 6px;"><strong>Know where to show up without algorithm traps:</strong> Match the right platform to your audience, build lasting visibility through a newsletter, and engage in open rooms where strict rules won’t shut you down.</li>
-            <li style="margin-bottom: 6px;"><strong>Find your audience’s exact words:</strong> Learn how to search for and capture the real language people use to describe their problems and pain points.</li>
-            <li style="margin-bottom: 6px;"><strong>Lock in your founder identity:</strong> Use a guided identity prompt to define who you are becoming and what you want to be known for.</li>
-            <li style="margin-bottom: 0;"><strong>Borrow trust beyond your feed:</strong> Learn how to search for relevant podcasts and peer partnerships so you grow faster without relying on social media alone.</li>
-          </ul>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1px solid #C9B99A; border-radius: 12px; padding: 26px 28px;">
-          <h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.25; color: #1C2520; margin: 0 0 10px;">
-            7. What if I already know what to do, yet I freeze, overthink, or burn out when it’s time to show up?
-          </h3>
-          <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0;">
-            That is why <strong>REWIRED for Solo Builder</strong> sits at the core of our 30 days. Before forcing more output, we reset your nervous system, catch the quiet habits keeping you hidden or overworking, and pair serious daily execution with genuine praise and lightness so you build momentum without losing your presence.
+            That is why <strong>REWIRED</strong> sits at the core of our 30 days. Before forcing more output, we reset your nervous system, catch the quiet habits keeping you hidden or overworking, and pair serious daily execution with genuine praise and lightness so you build momentum without losing your presence.
           </p>
         </div>
 
@@ -547,7 +547,7 @@
     <div class="container">
       <div class="offer-card">
         <p class="eyebrow">Founding Cohort &middot; 5 Seats Only</p>
-        <h2>Claim Your Seat"</h2>
+        <h2>Claim Your Seat</h2>
         <div class="price">$97</div>
         <p class="price-note">Founding Rate &middot; One-Time Payment</p>
 
