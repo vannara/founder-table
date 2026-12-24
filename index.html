@@ -21,554 +21,706 @@
       --muted: #5F6A5C;
       --serif: 'Cormorant Garamond', Georgia, serif;
       --sans: 'Jost', system-ui, sans-serif;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--sans);
-      background-color: var(--cream);
+      background: var(--cream);
       color: var(--text);
-      line-height: 1.65;
-      font-size: 17px;
+      line-height: 1.6;
+      font-size: 16.5px;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .container-narrow { max-width: 820px; margin: 0 auto; padding: 0 24px; }
 
+    /* NAV */
+    nav {
+      background: rgba(253, 251, 247, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 185, 154, 0.45);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--forest);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .brand span { color: var(--terra-dark); }
+    .nav-btn {
+      background: var(--forest);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 9px 20px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+    .nav-btn:hover { background: var(--terra-dark); }
+
+    /* TYPOGRAPHY */
     .eyebrow {
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--terra);
-      margin-bottom: 16px;
+      letter-spacing: 0.16em;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--terra-dark);
+      margin-bottom: 12px;
     }
-
     h1, h2, h3 {
       font-family: var(--serif);
       font-weight: 600;
       line-height: 1.15;
       color: var(--forest);
     }
+    h2 { font-size: clamp(30px, 4.5vw, 44px); margin-bottom: 14px; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .section-head p { color: var(--muted); font-size: 17px; }
 
-    /* HERO */
-    .hero {
-      background-color: var(--forest);
-      color: var(--cream);
-      padding: 96px 0 84px;
-      text-align: center;
-    }
-    .hero .eyebrow { color: var(--terra); }
-    .hero h1 {
-      color: var(--cream);
-      font-size: clamp(36px, 6vw, 56px);
-      margin-bottom: 24px;
-    }
-    .hero p.subhead {
-      font-size: 19px;
-      color: var(--cream-mid);
-      max-width: 640px;
-      margin: 0 auto 36px;
-      font-weight: 300;
-    }
-    .hero p.subhead strong {
-      color: var(--cream);
-      font-weight: 500;
-    }
-
+    /* BUTTON */
     .btn {
       display: inline-block;
-      background-color: var(--terra);
+      background: var(--terra);
       color: #FDFBF7;
       text-decoration: none;
       font-family: var(--sans);
       font-weight: 600;
-      font-size: 16px;
+      font-size: 15.5px;
       letter-spacing: 0.03em;
-      padding: 16px 32px;
-      border-radius: 8px;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      padding: 15px 32px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
     }
-    .btn:hover {
-      background-color: var(--terra-dark);
-      transform: translateY(-1px);
+    .btn:hover { background: var(--terra-dark); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 84px 0 72px;
     }
-    .hero-meta {
-      margin-top: 20px;
-      font-size: 13px;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero .eyebrow { color: var(--terra); }
+    .hero h1 {
+      color: var(--cream);
+      font-size: clamp(36px, 5vw, 56px);
+      margin-bottom: 20px;
+    }
+    .hero p.subhead {
+      font-size: 18px;
+      color: var(--cream-mid);
+      font-weight: 300;
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+    .hero-card {
+      background: rgba(253, 251, 247, 0.06);
+      border: 1px solid rgba(201, 185, 154, 0.3);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .hero-card .price {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1;
+      margin: 8px 0 4px;
+    }
+    .hero-card .price-sub {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
       color: var(--stone);
-      letter-spacing: 0.04em;
+      margin-bottom: 22px;
     }
+    .hero-meta-list {
+      list-style: none;
+      text-align: left;
+      font-size: 14px;
+      color: var(--cream-mid);
+      margin-bottom: 24px;
+      border-top: 1px solid rgba(201, 185, 154, 0.2);
+      padding-top: 18px;
+    }
+    .hero-meta-list li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .hero-meta-list span { color: var(--stone); }
+
+    /* PROOF STRIP */
+    .proof-strip {
+      background: var(--cream-mid);
+      border-bottom: 1px solid rgba(201, 185, 154, 0.5);
+      padding: 18px 0;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--forest);
+      letter-spacing: 0.03em;
+      font-weight: 500;
+    }
+    .proof-strip span { color: var(--terra-dark); margin: 0 12px; }
 
     /* SECTIONS */
-    section { padding: 72px 0; }
-    section h2 { font-size: clamp(30px, 4.5vw, 40px); margin-bottom: 20px; }
-    .alt-bg { background-color: var(--cream-mid); }
+    section { padding: 84px 0; }
+    .alt-bg { background: var(--cream-mid); }
 
-    /* LISTS */
-    .check-list { list-style: none; margin: 24px 0 32px; }
-    .check-list li {
-      position: relative;
-      padding-left: 28px;
-      margin-bottom: 14px;
-      color: var(--text);
-    }
-    .check-list li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: var(--terra);
-      font-weight: 600;
-    }
+    /* CARDS & GRIDS */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 
-    .not-for {
-      border-left: 3px solid var(--stone);
-      padding-left: 20px;
-      color: var(--muted);
-      font-size: 16px;
-      margin-top: 28px;
-    }
-
-    /* RULE CALLOUT */
-    .rule-box {
-      background-color: var(--forest);
-      color: var(--cream);
-      padding: 40px 36px;
-      border-radius: 12px;
-      border-left: 4px solid var(--terra);
-    }
-    .rule-box .eyebrow { color: var(--terra); margin-bottom: 10px; }
-    .rule-box p {
-      font-family: var(--serif);
-      font-size: 24px;
-      line-height: 1.4;
-      color: var(--cream);
-    }
-
-    /* CARDS */
-    .week-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      margin-top: 28px;
-    }
-    .week-card {
+    .card {
       background: #FFFFFF;
-      border: 1px solid var(--stone);
-      border-radius: 12px;
-      padding: 26px 28px;
+      border: 1px solid rgba(201, 185, 154, 0.55);
+      border-radius: var(--radius);
+      padding: 28px;
     }
-    .week-label {
-      font-size: 12px;
+    .card-label {
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--terra-dark);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .week-card h3 { font-size: 24px; margin-bottom: 8px; }
-    .week-card p { font-size: 16px; color: var(--text); margin: 0; }
+    .card h3 { font-size: 24px; margin-bottom: 10px; }
+    .card p { font-size: 15px; color: var(--muted); }
 
-    /* 2-COLUMN GRIDS */
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-      margin-top: 24px;
-    }
+    .accent-terra { border-top: 3px solid var(--terra); }
+    .accent-sage { border-top: 3px solid var(--sage); }
+    .accent-forest { border-top: 3px solid var(--forest); }
+    .muted-card { opacity: 0.72; border-style: dashed; background: rgba(255,255,255,0.6); }
 
-    /* 3-COLUMN GRIDS */
-    .rhythm-grid {
+    /* INTERACTIVE TABS (Deliverables) */
+    .tabs-wrap {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-top: 28px;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
     }
-    .rhythm-card {
+    .tab-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tab-btn {
+      text-align: left;
       background: #FFFFFF;
-      border: 1px solid var(--stone);
-      padding: 24px;
-      border-radius: 12px;
-    }
-    .rhythm-card h3 { font-size: 22px; margin-bottom: 8px; }
-    .rhythm-card p { font-size: 15px; color: var(--muted); margin: 0; }
-
-    /* BIO */
-    .bio-box {
-      border-top: 1px solid var(--stone);
-      border-bottom: 1px solid var(--stone);
-      padding: 40px 0;
-    }
-    .bio-box h3 { font-size: 28px; margin-bottom: 12px; }
-    .bio-tagline {
+      border: 1px solid rgba(201, 185, 154, 0.55);
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-family: var(--sans);
+      font-size: 15px;
       font-weight: 500;
       color: var(--forest);
-      margin-top: 14px;
-      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.18s ease;
     }
-
-    /* PROOF BOX */
-    .proof-box {
+    .tab-btn:hover { border-color: var(--terra); }
+    .tab-btn.active {
+      background: var(--forest);
+      color: var(--cream);
+      border-color: var(--forest);
+    }
+    .tab-panel-box {
       background: #FFFFFF;
-      border: 1px solid var(--stone);
-      border-left: 4px solid var(--sage);
-      border-radius: 12px;
-      padding: 24px 28px;
+      border: 1px solid rgba(201, 185, 154, 0.7);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-panel h3 { font-size: 30px; margin-bottom: 14px; }
+    .tab-panel p { font-size: 16.5px; color: var(--text); line-height: 1.7; }
+
+    /* DIFFERENTIATOR BANNER */
+    .diff-banner {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 56px 40px;
+      border-radius: var(--radius);
+      text-align: center;
+      border-bottom: 4px solid var(--terra);
+    }
+    .diff-banner .eyebrow { color: var(--terra); }
+    .diff-banner h2 { color: var(--cream); max-width: 720px; margin: 0 auto 14px; font-size: clamp(26px, 3.8vw, 36px); }
+    .diff-banner p { color: var(--cream-mid); max-width: 640px; margin: 0 auto; font-size: 17px; }
+
+    /* HOST */
+    .host-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
       margin-top: 24px;
     }
-
-    /* PRICING / GUARANTEE */
-    .offer-card {
-      background: #FFFFFF;
-      border: 2px solid var(--forest);
-      border-radius: 12px;
-      padding: 44px 36px;
+    .stat-box {
+      background: var(--cream-mid);
+      padding: 18px 14px;
+      border-radius: 10px;
       text-align: center;
     }
-    .price {
+    .stat-box strong {
+      display: block;
       font-family: var(--serif);
-      font-size: 56px;
-      font-weight: 700;
+      font-size: 28px;
       color: var(--forest);
-      line-height: 1;
-      margin: 12px 0 6px;
+      line-height: 1.1;
     }
-    .price-note {
-      font-size: 14px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 24px;
+    .stat-box span { font-size: 12.5px; color: var(--muted); }
+
+    /* PASS CARD (Mark Your Calendar style) */
+    .pass-card {
+      background: #FFFFFF;
+      border: 2px solid var(--forest);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
     }
-    .dates-row {
+    .pass-left { padding: 40px 36px; }
+    .pass-right {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 40px 32px;
       display: flex;
+      flex-direction: column;
       justify-content: center;
-      gap: 32px;
-      flex-wrap: wrap;
-      margin: 24px 0 28px;
+      text-align: center;
+    }
+    .pass-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px dashed rgba(201, 185, 154, 0.7);
       font-size: 15px;
     }
-    .dates-row strong { color: var(--forest); }
-    .guarantee {
-      background-color: var(--cream-mid);
-      border-left: 3px solid var(--terra);
-      padding: 18px 22px;
-      text-align: left;
-      font-size: 15px;
-      color: var(--text);
-      margin: 28px 0 32px;
-      border-radius: 0 8px 8px 0;
+    .pass-row strong { color: var(--forest); }
+    .pass-right .price {
+      font-family: var(--serif);
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1;
+      margin: 6px 0 8px;
+      color: var(--cream);
     }
 
-    /* FOOTER */
+    /* FAQ ACCORDION */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    details.faq-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(201, 185, 154, 0.6);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    details.faq-item summary {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--forest);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-family: var(--sans);
+      font-size: 22px;
+      color: var(--terra-dark);
+      font-weight: 400;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin-top: 12px;
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
     footer {
-      background-color: var(--forest-deep);
+      background: var(--forest-deep);
       color: var(--stone);
       text-align: center;
       padding: 36px 24px;
       font-size: 13px;
-      letter-spacing: 0.04em;
     }
     footer a { color: var(--terra); text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .tabs-wrap, .host-grid, .pass-card {
+        grid-template-columns: 1fr;
+      }
+      .stat-row { grid-template-columns: repeat(3, 1fr); }
+    }
   </style>
 </head>
 <body>
 
-  <!-- HERO (THE PITCH HOOK + WHY) -->
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">Freedom from <span>Day One</span></a>
+      <a class="nav-btn" href="#apply">Check Fit →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
   <header class="hero">
-    <div class="container">
-      <p class="eyebrow">5 Seats Only &nbsp;|&nbsp; Kickoff: Jan 18 &nbsp;|&nbsp; Full Sprint: Feb 8</p>
-      <h1>You want to build a business but afraid to share your face and voice?</h1>
-      <p class="subhead">
-        <strong>Freedom from Day One is a 30-day, 5-seat sprint</strong> for everyday people who are scared of being seen—and busy parents ready to build a personal brand business around what they already know, without sacrificing their health or presence at home.
-      </p>
-      <a class="btn" href="#stages">Check if we’re the right fit →</a>
-      <p class="hero-meta">$97 Founding Rate &nbsp;&middot;&nbsp; 100% Action-Taker Guarantee</p>
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">5 Seats Only &nbsp;&middot;&nbsp; 30-Day Live Sprint</p>
+        <h1>You want to build a business but afraid to share your face and voice?</h1>
+        <p class="subhead">
+          A 30-day sprint for everyday people scared of being seen—and busy parents ready to build a personal brand around what they already know, without sacrificing health or presence at home.
+        </p>
+        <a class="btn" href="#stages">Check if we’re the right fit →</a>
+      </div>
+
+      <div class="hero-card">
+        <p class="eyebrow" style="margin-bottom: 4px;">Founding Cohort</p>
+        <div class="price">$97</div>
+        <p class="price-sub">One-Time Rate &middot; 5 Seats</p>
+        <ul class="hero-meta-list">
+          <li><span>Kickoff Call</span> <strong>Jan 18, 2027</strong></li>
+          <li><span>Full Sprint</span> <strong>Feb 8, 2027</strong></li>
+          <li><span>Live Calls</span> <strong>Weekly (4 Calls)</strong></li>
+          <li><span>Guarantee</span> <strong>100% Action-Taker</strong></li>
+        </ul>
+        <a class="btn" style="width: 100%; text-align: center;" href="https://forms.gle/TGbK7CfScDJjAe8D6" target="_blank" rel="noopener noreferrer">Apply for a Seat →</a>
+      </div>
     </div>
   </header>
 
-  <!-- WHO THIS IS FOR (TWO DISTINCT AUDIENCES) -->
+  <!-- PROOF STRIP -->
+  <div class="proof-strip">
+    <div class="container">
+      Licensed Neuroencoding Specialist <span>✶</span> Dr. Forbes Riley Certified Speaker <span>✶</span> 15+ Years Engineering <span>✶</span> 5-Seat Intimate Room
+    </div>
+  </div>
+
+  <!-- WHO THIS IS FOR -->
   <section id="who">
     <div class="container">
-      <p class="eyebrow">Who This Is For</p>
-      <h2>You are the niche. You are the face of the brand.</h2>
-      <p style="margin-bottom: 20px;">
-        Most business builders only care about numbers and metrics. When you grind and build in stress, you lose clarity and energy—and collapse before the money ever arrives. We put your <strong>health and presence before any number</strong>, so your children can model freedom instead of stress.
-      </p>
-
-      <div class="two-col-grid">
-        <div class="week-card" style="border-left: 4px solid var(--terra);">
-          <p class="week-label">Group 1 &middot; Hidden Everyday People</p>
+      <div class="section-head">
+        <p class="eyebrow">Who This Is For</p>
+        <h2>You Are the Niche. You Are the Face of the Brand.</h2>
+        <p>We put your health and presence before any number—so your children watch you build from peace, not stress.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card accent-terra">
+          <p class="card-label">Group 1 &middot; Hidden Everyday People</p>
           <h3>“I’m not qualified or ready enough.”</h3>
-          <p>You believe you aren’t qualified enough—or beautiful enough—to show up in public. You keep hiding behind the scenes, thinking you need another degree or more time before you can build from your story, experience, and real skills.</p>
+          <p>You believe you aren’t qualified—or beautiful enough—to show up in public, so you keep hiding behind the scenes instead of building from your story and real skills.</p>
         </div>
-        <div class="week-card" style="border-left: 4px solid var(--forest);">
-          <p class="week-label">Group 2 &middot; Quiet Experts</p>
+        <div class="card accent-forest">
+          <p class="card-label" style="color: var(--forest);">Group 2 &middot; Quiet Experts</p>
           <h3>“I have the depth, but nobody sees me.”</h3>
-          <p>You already have real expertise and know the problem you want to solve—and you want to be known and become an authority in your industry without burning out or disappearing from your family.</p>
-        </div>
-      </div>
-
-      <div class="not-for">
-        <strong>Who this is not for:</strong>
-        <ul style="margin: 10px 0 0; padding-left: 20px; list-style: disc;">
-          <li style="margin-bottom: 6px;">People looking for passive videos to watch alone, polite cheerleading, or a get-rich-quick template.</li>
-          <li style="margin-bottom: 6px;">Anyone who refuses to show their face and voice.</li>
-          <li style="margin-bottom: 6px;">Anyone who wants to build a bit of everything instead of committing to test one lane at a time.</li>
-          <li style="margin-bottom: 6px;"><strong>Anyone who already has their own rewiring method and execution plan and isn't willing to follow this table's structure.</strong></li>
-          <li style="margin-bottom: 0;"><strong>Anyone who isn't ready to feel uncomfortable receiving brutally honest feedback.</strong></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOUNDER STAGES: SELF-QUALIFICATION -->
-  <section id="stages" class="alt-bg">
-    <div class="container">
-      <p class="eyebrow">Where Are You Right Now?</p>
-      <h2>Are You Ready to Be Heard, Be Seen, and Be Known?</h2>
-      <p style="margin-bottom: 24px;">
-        Stop waiting for another degree or permission slip. This 30-day sprint is the <strong>first step of a 1-year commitment</strong>. To keep these 5 seats sharp and focused, we only open the table to builders ready to lock in one clear problem.
-      </p>
-
-      <div class="week-grid">
-        <div class="week-card" style="opacity: 0.72; border-style: dashed;">
-          <p class="week-label" style="color: var(--muted);">Stage 0 &middot; Not Yet Qualified</p>
-          <h3>Wanting to Build — No Clear Problem Yet</h3>
-          <p>You know you want to build something of your own, but you don't know what problem you want to solve yet. Sit with that first—once you have a real problem you care about solving, come back for the next table.</p>
-        </div>
-
-        <div class="week-card" style="border-left: 4px solid var(--terra);">
-          <p class="week-label">Stage 1 &middot; Qualified for the Table</p>
-          <h3>Pick Your Lane (First Step for the Next 12 Months)</h3>
-          <p style="margin-bottom: 8px;"><strong>Track 1A:</strong> You have a clear problem you want to solve, even if you don't know the <em>how</em> yet—and you're ready to find out and build it over the next year.</p>
-          <p><strong>Track 1B:</strong> You have real skill, knowledge, and experience (too many ideas), and you're ready to park the rest and <strong>stick to one single focus</strong> to create impact, business, and wealth over the next year.</p>
-        </div>
-
-        <div class="week-card" style="border-left: 4px solid var(--sage);">
-          <p class="week-label">Stage 2 &middot; Qualified for the Table</p>
-          <h3>Problem &amp; Method Locked — Missing Identity &amp; Message</h3>
-          <p>You already picked one specific problem and have your method. What's missing is articulating who you are, your sharp one-line pitch, and a clear message people instantly understand.</p>
-        </div>
-
-        <div class="week-card" style="border-left: 4px solid var(--forest);">
-          <p class="week-label">Stage 3 &middot; Qualified for the Table</p>
-          <h3>Identity &amp; Pitch Locked — Missing Visibility &amp; Attraction</h3>
-          <p>Your identity, audience, pain points, method, and pitch are all clear. What's missing is finding where your right people hang out and attracting them consistently.</p>
+          <p>You already have real expertise and want to become known as an authority in your industry without burning out or disappearing from your family.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- RULE UP FRONT (DIFFERENTIATOR) -->
-  <section style="padding-bottom: 0;">
+  <!-- 3 CORE BENEFITS -->
+  <section class="alt-bg">
     <div class="container">
-      <div class="rule-box">
+      <div class="section-head">
+        <p class="eyebrow">The 3 Core Shifts</p>
+        <h2>What Changes in 30 Days</h2>
+        <p>Three practical transformations you experience by showing up at the table.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card accent-terra">
+          <p class="card-label">01 &middot; Confidence</p>
+          <h3>Stop Freezing. Show Up Without Fear.</h3>
+          <p>Rewire the survival reflexes behind “I’m not ready,” so sharing your face and voice feels steady instead of paralyzing.</p>
+        </div>
+        <div class="card accent-sage">
+          <p class="card-label" style="color: var(--sage);">02 &middot; Clarity</p>
+          <h3>Know Who You Are &amp; What to Say.</h3>
+          <p>Lock in your 3-word positioning, 1-minute pitch, and your audience’s exact pain points—no more guessing alone.</p>
+        </div>
+        <div class="card accent-forest">
+          <p class="card-label" style="color: var(--forest);">03 &middot; Freedom</p>
+          <h3>Build Without Losing Your Presence.</h3>
+          <p>Replace 10-hour stress-grinding with a repeatable rhythm that protects your energy and family time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DAY 30 DELIVERABLES -->
+  <section id="outcomes">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">By Day 30</p>
+        <h2>The 7 Assets You Walk Away With</h2>
+        <p>Click any item below to see exactly what will be in your hands when the sprint wraps.</p>
+      </div>
+
+      <div class="tabs-wrap">
+        <div class="tab-buttons" role="tablist">
+          <button class="tab-btn active" data-tab="t1">1. 3-Word “Known As” for 2027 <span>→</span></button>
+          <button class="tab-btn" data-tab="t2">2. Pitch Copy + 1-Min Script <span>→</span></button>
+          <button class="tab-btn" data-tab="t3">3. Audience Psychology Map <span>→</span></button>
+          <button class="tab-btn" data-tab="t4">4. Limiting Patterns Rewired <span>→</span></button>
+          <button class="tab-btn" data-tab="t5">5. Aligned Public Profile <span>→</span></button>
+          <button class="tab-btn" data-tab="t6">6. Daily &amp; Weekly Rhythm <span>→</span></button>
+          <button class="tab-btn" data-tab="t7">7. 7-Day Posting Method <span>→</span></button>
+        </div>
+
+        <div class="tab-panel-box">
+          <div class="tab-panel active" id="t1">
+            <p class="card-label">Asset 01</p>
+            <h3>Your 3-Word “Known As” for 2027</h3>
+            <p>Crystal-clear positioning so anyone who lands on your page instantly understands who you are, what you stand for, and why they should follow you.</p>
+          </div>
+          <div class="tab-panel" id="t2">
+            <p class="card-label">Asset 02</p>
+            <h3>Your Pitch Copy + 1-Minute Pitch Script</h3>
+            <p>Full WHY, HOW, WHO, and WHAT breakdown so you know your problem and solution inside out—ready to speak clearly anywhere without rambling.</p>
+          </div>
+          <div class="tab-panel" id="t3">
+            <p class="card-label">Asset 03</p>
+            <h3>Your Audience Psychology Map</h3>
+            <p>How your audience talks to themselves, how they feel about themselves, where they actually hang out online, and your real relatability points.</p>
+          </div>
+          <div class="tab-panel" id="t4">
+            <p class="card-label">Asset 04</p>
+            <h3>Limiting Patterns Mapped &amp; Rewired</h3>
+            <p>Pinpointing the exact default reflexes that stop you from showing up in public—and how to rewire them so you keep moving forward.</p>
+          </div>
+          <div class="tab-panel" id="t5">
+            <p class="card-label">Asset 05</p>
+            <h3>An Aligned Public Profile</h3>
+            <p>Clean, consistent bios and positioning across your platforms to build authority and credibility from day one.</p>
+          </div>
+          <div class="tab-panel" id="t6">
+            <p class="card-label">Asset 06</p>
+            <h3>Your Daily &amp; Weekly Rhythm</h3>
+            <p>A sustainable execution routine—built around real life—so you keep building your brand without burnout or sacrificing presence at home.</p>
+          </div>
+          <div class="tab-panel" id="t7">
+            <p class="card-label">Asset 07</p>
+            <h3>Your 7-Day Repeatable Posting Method</h3>
+            <p>Choose the format level that fits your nervous system: <strong>Easy</strong> (carousel, non-talking 1-clip reel, or voiceover + B-roll), <strong>Medium</strong> (talking head), or <strong>Hard</strong> (non-talking silent film or conversation with yourself).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATOR -->
+  <section style="padding: 0 0 84px;">
+    <div class="container">
+      <div class="diff-banner">
         <p class="eyebrow">Why This Room Is Different</p>
+        <h2>Most programs hand you a framework and leave you alone.</h2>
+        <p>We combine nervous system rewiring, real accountability, and brutally honest feedback inside a 5-seat room—caring about your voice, values, health, family, and business as a whole person.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-STEP PROCESS -->
+  <section class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How It Works</p>
+        <h2>3-Step Process That Keeps You Focused</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <p class="card-label">Step 1</p>
+          <h3>Begin With the End &amp; Work Backward</h3>
+          <p>Start with the freedom you actually want. Reverse-engineer it: <strong>End Vision &rarr; 90-Day &rarr; 30-Day &rarr; Weekly</strong>.</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Step 2</p>
+          <h3>Define Your Non-Negotiables</h3>
+          <p>Decide upfront what you will not tolerate—like refusing to hustle or sacrifice presence with your family.</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Step 3</p>
+          <h3>Know Where You Are &amp; Where You’re Going</h3>
+          <p>Find the exact gap between today and your vision, then execute one clear plan to bridge it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER STAGES -->
+  <section id="stages">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Where Are You Right Now?</p>
+        <h2>Check If You Qualify for the Table</h2>
+        <p>This 30-day sprint is the first step of a 1-year commitment to one clear lane.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card muted-card">
+          <p class="card-label" style="color: var(--muted);">Stage 0 &middot; Not Yet</p>
+          <h3>No Clear Problem Yet</h3>
+          <p>You know you want to build, but haven’t picked a problem to solve yet. Come back once one problem is locked in.</p>
+        </div>
+        <div class="card accent-terra">
+          <p class="card-label">Stage 1 &middot; Qualified</p>
+          <h3>Pick Your One Lane</h3>
+          <p>You have a clear problem (or too many ideas) and you’re ready to commit to one single focus for the next 12 months.</p>
+        </div>
+        <div class="card accent-sage">
+          <p class="card-label" style="color: var(--sage);">Stage 2 &middot; Qualified</p>
+          <h3>Problem Locked, Message Missing</h3>
+          <p>You have your method, but need your sharp one-line pitch and clear public positioning.</p>
+        </div>
+        <div class="card accent-forest">
+          <p class="card-label" style="color: var(--forest);">Stage 3 &middot; Qualified</p>
+          <h3>Pitch Locked, Visibility Missing</h3>
+          <p>Your identity and message are clear—now you need consistent visibility where your right people hang out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET VANNARA + PROOF -->
+  <section class="alt-bg">
+    <div class="container host-grid">
+      <div>
+        <p class="eyebrow">Your Host</p>
+        <h2>Meet Vannara Loch</h2>
+        <p style="margin-bottom: 14px;">
+          I spent 15+ years as a software engineer believing I was shy and needed another degree to change careers. By December 2025, I was grinding 10+ hours a day and making <strong>$0 online</strong>.
+        </p>
         <p>
-          Most programs start with storytelling templates, hooks, and metrics, then leave you to figure it out alone. Here, we start with <strong>your nervous system and your life</strong>. We care about you as a whole person—your voice, values, mission, health, family, and business—built from the inside out.
+          Then I rewired my nervous system, <strong>got sponsored for live stage training just 3 months after setting my vision</strong>—using the exact method I’ll show you in this sprint—and made my first <strong>$250 in 2026</strong> working in pockets of time around homeschooling my daughter.
+        </p>
+        <div class="stat-row">
+          <div class="stat-box"><strong>15+</strong><span>Years Engineering</span></div>
+          <div class="stat-box"><strong>$250</strong><span>Year-1 Lived Proof</span></div>
+          <div class="stat-box"><strong>5 Weeks</strong><span>Shirin’s Clarity Shift</span></div>
+        </div>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--sage);">
+        <p class="card-label" style="color: var(--sage);">Real Proof</p>
+        <h3>“Stuck 5 Months → Clear in Weeks”</h3>
+        <p style="margin-bottom: 6px;">While carrying heavy caregiving responsibilities, founding member <strong>Shirin</strong> went from stuck for 5 months to complete brand clarity within weeks of joining.</p>
+        <p style="font-size: 14px; color: var(--muted); font-style: italic; margin-bottom: 16px;">— Shirin from Singapore</p>
+        <p class="card-label" style="color: var(--sage); border-top: 1px solid rgba(201,185,154,0.4); padding-top: 12px;">Skills and Award I earned in 2026</p>
+        <p style="font-size: 13.5px; color: var(--forest); font-weight: 500;">
+          Licensed Neuroencoding Specialist &middot; Pitch Mastery &amp; Next Level Speaker (Dr. Forbes Riley) &middot; Adversity to Victory Award
         </p>
       </div>
     </div>
   </section>
 
-  <!-- 3 QUICK SHIFTS -->
-  <section id="tips">
-    <div class="container">
-      <p class="eyebrow">How the Freedom from Day One Works</p>
-      <h2>3-Step Process That Keep You Focused for the Next 30 Days</h2>
-      <div class="rhythm-grid">
-        <div class="rhythm-card">
-          <h3>1. Begin With the End &amp; Work Backward</h3>
-          <p>Start with the freedom and life you actually want—where you show up and what you're doing (e.g., <em>"I want to step on stage and speak all the time"</em>). Then reverse-engineer it: <strong>End Vision &rarr; 90-Day &rarr; 30-Day &rarr; Weekly</strong>. Every step serves the destination.</p>
+  <!-- SPRINT PASS (Mark Your Calendar Style) -->
+  <section id="apply">
+    <div class="container-narrow">
+      <div class="section-head" style="margin-bottom: 32px;">
+        <p class="eyebrow">Mark Your Calendar</p>
+        <h2>Claim One of the 5 Seats</h2>
+      </div>
+      <div class="pass-card">
+        <div class="pass-left">
+          <p class="card-label">Freedom from Day One Pass</p>
+          <div class="pass-row"><span>Format</span><strong>5-Seat, 30-Day Sprint</strong></div>
+          <div class="pass-row"><span>Kickoff Call</span><strong>Monday, Jan 18, 2027</strong></div>
+          <div class="pass-row"><span>Full Sprint</span><strong>Monday, Feb 8, 2027</strong></div>
+          <div class="pass-row"><span>Live Calls</span><strong>Weekly (4 Calls Total)</strong></div>
+          <div class="pass-row" style="border-bottom: none;"><span>Guarantee</span><strong>100% Action-Taker Refund</strong></div>
         </div>
-        <div class="rhythm-card">
-          <h3>2. Define Your Non-Negotiables</h3>
-          <p>Decide upfront what you will and will <em>not</em> tolerate to build and live. Example: <em>"I will not hustle or sacrifice presence with my family to get there. I show up when and how I want—external pressure and other people's rules don't run my decisions."</em></p>
-        </div>
-        <div class="rhythm-card">
-          <h3>3. Know Where You Are &amp; Where You Want to Go</h3>
-          <p>Find the gap between where you are and where you want to be, then create a clear plan to bridge that gap.</p>
+        <div class="pass-right">
+          <p class="eyebrow" style="color: var(--terra); margin-bottom: 2px;">Founding Rate</p>
+          <div class="price">$97</div>
+          <p style="font-size: 13px; color: var(--stone); margin-bottom: 24px;">One-time payment &middot; No hidden fees</p>
+          <a class="btn" href="https://forms.gle/TGbK7CfScDJjAe8D6" target="_blank" rel="noopener noreferrer">Check if we’re a fit →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- THE MAP + SELF-PACED EXECUTION -->
-  <section id="curriculum" class="alt-bg">
-    <div class="container">
-      <p class="eyebrow">What We Build Together</p>
-      <h2>One Clear Map. Your Own Rhythm. Never Alone.</h2>
-      <p style="margin-bottom: 24px;">
-        You don’t get a bloated library of videos to watch alone. Inside this 5-seat sprint, we build your brand from the ground up with real accountability and brutally honest feedback.
-      </p>
-      <div class="week-grid">
-        <div class="week-card">
-          <p class="week-label">The Inside-Out Blueprint &middot; Self-Paced</p>
-          <h3>Move Through Only What You Need Right Now</h3>
-          <p>
-            <strong>1. Next-Year Identity &amp; Origin Story</strong> (aligning your mission and voice) &rarr;
-            <strong>2. Audience Psychology &amp; Pain Points</strong> (their exact words &amp; where they hang out) &rarr;
-            <strong>3. Public Profile &amp; Pitch</strong> (clear positioning people instantly get) &rarr;
-            <strong>4. Storytelling Content &amp; Collaborations</strong> (repeatable stories &amp; aligned connections).
-          </p>
-        </div>
-        <div class="week-card">
-          <p class="week-label">The 30-Day Engine &middot; Daily Execution</p>
-          <h3>Concrete Steps Every Week</h3>
-          <p>
-            Each week you lock in your exact next move using our pre-filled check-in template—<em>“vision. purpose. inspired-actions”</em>—share your progress every week in Telegram, and get direct feedback.
-          </p>
-        </div>
+  <!-- FAQ ACCORDION -->
+  <section class="alt-bg">
+    <div class="container-narrow">
+      <div class="section-head" style="margin-bottom: 32px;">
+        <p class="eyebrow">Honest Answers</p>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>I already have a free accountability partner—why invest here?</summary>
+          <p>Free buddies get busy or polite, and blind spots go unchecked. Here, you get daily check-ins, weekly live hot-seats, and direct honest feedback in a structured 30-day rhythm.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you guarantee I’ll land clients or make money in 30 days?</summary>
+          <p>No. Nobody can honestly guarantee external revenue in 30 days. What you leave with is all 7 core brand assets, your REWIRED rhythm, and a room where you’ve practiced out loud.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why weekly live calls instead of bi-weekly?</summary>
+          <p>30 days is short. Weekly live calls (4 total) cut your feedback loop in half so you spot blind spots fast and create real progress immediately.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I know what to do, but freeze when it’s time to show up?</summary>
+          <p>That’s exactly why REWIRED sits at the core of the sprint—we rewire the freeze reflex first, then pair it with low-friction posting formats (Easy, Medium, or Hard).</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section id="format">
-    <div class="container">
-      <p class="eyebrow">The Weekly Rhythm</p>
-      <h2>Built for Real Momentum. Not Another Lonely Course.</h2>
-      <div class="rhythm-grid">
-        <div class="rhythm-card">
-          <h3>Weekly Momentum Async</h3>
-          <p>1-minute update on your progress and next steps (with ready-to-use prompts).</p>
-        </div>
-        <div class="rhythm-card">
-          <h3>Weekly Live Call</h3>
-          <p>45–60 min pure hot-seat and blind-spot feedback on what's in the way and how to overcome it (4 live calls across the 30 days to create real progress fast). Zero slides or lectures.</p>
-        </div>
-        <div class="rhythm-card">
-          <h3>Daily Check-In</h3>
-          <p>2-minute Telegram check-in to drop your rep and keep yourself accountable.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BIO + PROOF -->
-  <section id="host" style="padding-top: 0;">
-    <div class="container">
-      <div class="bio-box">
-        <p class="eyebrow">Who's at the Head of the Table</p>
-        <h3>Vannara Loch — Generational Pattern Breaker &amp; Licensed Neuroencoding Specialist</h3>
-        <p style="margin-bottom: 16px;">
-          I used to believe I was shy and introverted. I spent over 15 years building behind a screen as a software engineer, believing I needed another degree to change careers—or that I just had to work harder to make money. By December 2025, I was working 10+ hours a day and making <strong>$0 online</strong>.
-        </p>
-        <p style="margin-bottom: 16px;">
-          Then I rewired my nervous system to show up boldly in public, stepped into stage training in less than a year, and made my first <strong>$250 in 2026</strong> working in pockets of time—using only my lived experience. I created the <strong>Freedom from Day One 30-Day Sprint</strong> to show everyday parents they can do the same.
-        </p>
-        <ul class="check-list" style="margin: 20px 0 16px;">
-          <li><strong>Licensed Neuroencoding Specialist:</strong> Trained to help people break the survival patterns and limiting beliefs keeping them stuck from getting what they want.</li>
-          <li><strong>Pitch &amp; Stage Certified:</strong> Trained directly with <strong>Dr. Forbes Riley</strong>, earning <strong>Pitch Mastery</strong>, <strong>Next Level Speaker</strong>, and the <strong>Adversity to Victory Award</strong>.</li>
-          <li><strong>Lived Storytelling Rhythm:</strong> Built the exact daily accountability rhythm I use to stay visible around homeschooling my daughter—without guesswork or burnout.</li>
-        </ul>
-        <div class="proof-box">
-          <p class="week-label" style="color: var(--sage); margin-bottom: 6px;">Real Proof from Real Life</p>
-          <p style="margin-bottom: 8px;"><strong>My own proof:</strong> Building in pockets of time in Freedom Mode from day one—going from $0 working 10+ hours/day to making <strong>$250 in my first year</strong> while completely reinventing my life.</p>
-          <p style="margin: 0;"><strong>Founding member Shirin:</strong> While carrying heavy caregiving responsibilities, Shirin went from being <strong>stuck for 5 months</strong> to gaining complete <strong>brand clarity within weeks</strong> of joining.</p>
-        </div>
-        <p class="bio-tagline">No guru pedestal. No fluff. Just sharp feedback, rewiring reps, and a room that makes you move.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- HONEST QUESTIONS (FAQ) -->
-  <section id="questions" style="background-color: #FDFBF7; color: #1C2520; padding: 72px 24px; font-family: 'Jost', sans-serif;">
-    <div style="max-width: 780px; margin: 0 auto;">
-      <p style="text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; color: #B8643C; font-weight: 600; margin-bottom: 12px;">
-        Honest Answers Before You Apply
-      </p>
-      <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 38px; line-height: 1.15; font-weight: 600; color: #1C2520; margin: 0 0 16px;">
-        Questions You’re Probably Asking Yourself Right Now
-      </h2>
-      <p style="font-size: 17px; line-height: 1.65; color: #2C3830; margin: 0 0 40px;">
-        No guru scripts, no inflated 30-day income promises, and no dancing around the real doubts every builder has before joining a room.
-      </p>
-
-      <div style="display: flex; flex-direction: column; gap: 20px;">
-
-        <div style="background: #FFFFFF; border: 1px solid #C9B99A; border-radius: 12px; padding: 26px 28px;">
-          <h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.25; color: #1C2520; margin: 0 0 10px;">
-            1. I already have a free accountability partner—why would I invest in this table?
-          </h3>
-          <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0;">
-            A free accountability buddy is great until both of you get busy, polite, or stuck in the exact same blind spots—and check-ins slowly fade out. <strong>Growth does not happen by default.</strong> At this table, we run a structured rhythm of <strong>daily check-ins and weekly reflection</strong> held by a dedicated room host, so you spot what’s stalling you in real time and build steady, consistent momentum every single week.
-          </p>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1px solid #C9B99A; border-radius: 12px; padding: 26px 28px;">
-          <h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.25; color: #1C2520; margin: 0 0 10px;">
-            2. I’m already in a supportive community—how is this room different?
-          </h3>
-          <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0;">
-            Most communities give you encouragement in the comments and then leave you to execute alone in silence. Real growth doesn’t happen by accident—it happens when you <strong>grow steadily from the inside out, daily and weekly</strong>. With only 5 builders at the table, you combine internal habit rewiring (through REWIRED) with live feedback on what you say and sell, plus peers who actually check in, reflect with you each week, and cheer your progress.
-          </p>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1px solid #C9B99A; border-radius: 12px; padding: 26px 28px;">
-          <h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.25; color: #1C2520; margin: 0 0 10px;">
-            3. You’re building beside us—why invest in a peer host instead of a guru on a pedestal?
-          </h3>
-          <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0;">
-            I don’t sit above this table pretending to have every answer—I build right beside you as the <strong>room architect and host</strong>. You are investing in someone who curates 5 serious founders, holds the 30-day structure, leads the daily rhythm, and brings a trained <strong>REWIRED</strong> lens to spot the internal habits and blind spots builders miss when working alone.
-          </p>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1px solid #C9B99A; border-radius: 12px; padding: 26px 28px;">
-          <h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.25; color: #1C2520; margin: 0 0 10px;">
-            4. Do you guarantee I’ll land clients or make money in the next 30 days?
-          </h3>
-          <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0;">
-            <strong>No.</strong> Nobody can honestly control external timing or guarantee revenue in 30 days. What I <em>do</em> stand behind is that you leave with a <strong>repeatable daily blueprint</strong>—knowing where to find your right audience, how to align your identity, mission, and message, how to focus on your vital 20% daily actions through REWIRED, and a safe room where you’ve practiced out loud instead of guessing in private.
-          </p>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1px solid #C9B99A; border-radius: 12px; padding: 26px 28px;">
-          <h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.25; color: #1C2520; margin: 0 0 10px;">
-            5. What if I already know what to do, yet I freeze, overthink, or burn out when it’s time to show up?
-          </h3>
-          <p style="font-size: 16px; line-height: 1.65; color: #2C3830; margin: 0;">
-            That is why <strong>REWIRED</strong> sits at the core of our 30 days. Before forcing more output, we reset your nervous system, catch the quiet habits keeping you hidden or overworking, and pair serious daily execution with genuine praise and lightness so you build momentum without losing your presence.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING & FINAL CTA -->
-  <section id="apply" class="alt-bg">
-    <div class="container">
-      <div class="offer-card">
-        <p class="eyebrow">Founding Cohort &middot; 5 Seats Only</p>
-        <h2>Claim Your Seat</h2>
-        <div class="price">$97</div>
-        <p class="price-note">Founding Rate &middot; One-Time Payment</p>
-
-        <div class="dates-row">
-          <div><strong>Live Kickoff Call:</strong> Monday, January 18, 2027</div>
-          <div><strong>Full Sprint Starts:</strong> Monday, February 8, 2027</div>
-        </div>
-
-        <div class="guarantee">
-          <strong>100% Action-Taker Guarantee:</strong> Show up for the Kickoff Call, complete the daily check-ins, and post your stories. If you do the work for 30 days and genuinely don't see value in the clarity and assets you built, I'll refund your <strong>$97</strong>—no hard feelings.
-        </div>
-
-        <a class="btn" href="https://forms.gle/TGbK7CfScDJjAe8D6" target="_blank" rel="noopener noreferrer">Check if we’re the right fit →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
   <footer>
     <p>&copy; 2026–2027 Vannara Loch &nbsp;&middot;&nbsp; School of Dreamers &nbsp;&middot;&nbsp; <a href="https://vannaraloch.substack.com" target="_blank" rel="noopener noreferrer">REWIRED Substack</a></p>
   </footer>
 
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
