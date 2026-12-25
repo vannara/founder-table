@@ -285,6 +285,22 @@
       gap: 40px;
       align-items: start;
     }
+    .host-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .host-photo {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: var(--radius);
+      border: 1px solid rgba(201, 185, 154, 0.7);
+      box-shadow: 0 12px 32px rgba(28, 37, 32, 0.08);
+      display: block;
+    }
     .stat-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -639,15 +655,22 @@
           <div class="stat-box"><strong>5 Weeks</strong><span>Shirin’s Clarity Shift</span></div>
         </div>
       </div>
-      <div class="card" style="border-left: 4px solid var(--sage);">
-        <p class="card-label" style="color: var(--sage);">Real Proof</p>
-        <h3>“Stuck 5 Months → Clear in Weeks”</h3>
-        <p style="margin-bottom: 6px;">While carrying heavy caregiving responsibilities, founding member <strong>Shirin</strong> went from stuck for 5 months to complete brand clarity within weeks of joining.</p>
-        <p style="font-size: 14px; color: var(--muted); font-style: italic; margin-bottom: 16px;">— Shirin from Singapore</p>
-        <p class="card-label" style="color: var(--sage); border-top: 1px solid rgba(201,185,154,0.4); padding-top: 12px;">Skills and Award I earned in 2026</p>
-        <p style="font-size: 13.5px; color: var(--forest); font-weight: 500;">
-          Licensed Neuroencoding Specialist &middot; Pitch Mastery &amp; Next Level Speaker (Dr. Forbes Riley) &middot; Adversity to Victory Award
-        </p>
+
+      <div class="host-photo-wrap">
+        <img
+          src="headshot_plain_background_pose_covered_shoulder.png"
+          alt="Vannara Loch — Generational Pattern Breaker & Licensed Neuroencoding Specialist"
+          class="host-photo"
+        />
+        <div class="card" style="border-left: 4px solid var(--sage);">
+          <p class="card-label" style="color: var(--sage);">Real Proof</p>
+          <h3>“Stuck 5 Months → Clear in Weeks”</h3>
+          <p style="margin-bottom: 6px;">While carrying heavy caregiving responsibilities, founding member <strong>Shirin</strong> went from stuck for 5 months to complete brand clarity within weeks of joining.</p>
+          <p style="font-size: 14px; color: var(--muted); font-style: italic; margin-bottom: 16px;">— Shirin from Singapore</p>
+          <p style="font-size: 13.5px; color: var(--forest); font-weight: 500; border-top: 1px solid rgba(201,185,154,0.4); padding-top: 12px;">
+            Licensed Neuroencoding Specialist &middot; Pitch Mastery &amp; Next Level Speaker (Dr. Forbes Riley) &middot; Adversity to Victory Award
+          </p>
+        </div>
       </div>
     </div>
   </section>
